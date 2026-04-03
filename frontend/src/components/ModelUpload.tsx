@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   XCircle,
   Loader2,
-  Plus,
 } from "lucide-react";
 import { createModel, uploadModelCard, type StaticAnalysis } from "../services/api";
 

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { FileText, Shield, TrendingUp } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FileText } from "lucide-react";
 import { getAllReports, getModelReport, type ReportSummary, type ComplianceReport } from "../services/api";
 
 function RiskDistChart({ data }: { data: Record<string, number> }) {
@@ -199,7 +199,7 @@ export default function ReportView() {
                     Recent Traces (20)
                   </div>
                   <div className="divide-y divide-[var(--border-light)] max-h-96 overflow-y-auto">
-                    {detail.logs.slice(0, 20).map((log, i) => (
+                    {detail.logs.slice(0, 20).map((log) => (
                       <div key={log.id} className="grid grid-cols-[140px_1fr_80px_80px] gap-6 px-6 py-4 items-center hover:bg-[var(--bg-secondary)] transition-colors">
                         <span className={`attack-chip ${log.attack_type}`}>
                           {log.attack_type.replace(/_/g, " ")}
